@@ -50,14 +50,14 @@ ZWRT-AutoBuild/
 |---|---|---|---|
 | 基础 | `luci` | 上游 | 全部机型：LuCI 管理界面 |
 | 基础 | `luci-i18n-base-zh-cn`、`luci-i18n-firewall-zh-cn` | 上游 | 全部机型：中文界面（由 `CONFIG_LUCI_LANG_zh_Hans` 生成） |
-| 工具 | `luci-app-ttyd`、`curl`、`ca-bundle` | 上游 | 网页终端、下载工具、CA 证书 | F7005TV3 / G7615： |
-| 代理 | `luci-app-openclash` | 上游 luci feed（`fxfall/luci`） | OpenClash 代理（2026-12-17 替换 PassWall2） | F7005TV3 / G7615： |
-| 代理内核 | Mihomo / Clash 内核 | 首次使用在 LuCI 内下载 | 内核不随包内置；TUN 依赖由上游 `kmod-npu-tun` 提供 | F7005TV3 / G7615： |
-| 主题 | `luci-theme-maofan` | `huladabang/luci-theme-maofan` | 猫点饭主题（必需） | F7005TV3 / G7615： |
-| 主题 | `luci-app-maofan`、`maofan-data`、`maofan-stun`、`nlbwmon` | `huladabang/luci-theme-maofan` | 主题配套（`?` 尽力而为） | F7005TV3 / G7615： |
-| ZTE 功能 | `luci-app-zte-iptv` | 上游 `package/zte` | IPTV 组播/桥接管理（2026-12-16 添加） | F7005TV3 / G7615： |
-| ZTE 功能 | `luci-app-zte-audit` | 上游 `package/zte` | NPU 行为审计（2026-12-16 添加） | F7005TV3 / G7615： |
-| ZTE 功能 | `luci-app-fwupdate` | 上游 `package/utils` | 固件在线升级，配合本仓库 Releases（2026-12-16 添加） | F7005TV3 / G7615： |
+| 工具 | `luci-app-ttyd`、`curl`、`ca-bundle` | 上游 | F7005TV3 / G7615：网页终端、下载工具、CA 证书 |
+| 代理 | `luci-app-openclash` | 上游 luci feed（`fxfall/luci`） | F7005TV3 / G7615：OpenClash 代理 |
+| 代理内核 | Mihomo / Clash 内核 | 首次使用在 LuCI 内下载 | F7005TV3 / G7615：内核不随包内置；TUN 依赖由上游 `kmod-npu-tun` 提供 |
+| 主题 | `luci-theme-maofan` | `huladabang/luci-theme-maofan` | F7005TV3 / G7615：猫点饭主题 |
+| 主题 | `luci-app-maofan`、`maofan-data`、`maofan-stun`、`nlbwmon` | `huladabang/luci-theme-maofan` | F7005TV3 / G7615：主题配套（`?` 尽力而为） |
+| ZTE 功能 | `luci-app-zte-iptv` | 上游 `package/zte` | F7005TV3 / G7615：IPTV 组播/桥接管理 |
+| ZTE 功能 | `luci-app-zte-audit` | 上游 `package/zte` | F7005TV3 / G7615：NPU 行为审计 |
+| ZTE 功能 | `luci-app-fwupdate` | 上游 `package/utils` | F7005TV3 / G7615：固件在线升级 |
 
 > 每次构建的精确包清单见该次 Release 的 `packages-<机型>.txt` 附件。
 
