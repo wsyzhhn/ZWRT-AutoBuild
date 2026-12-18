@@ -4,6 +4,11 @@
 
 条目按时间倒序排列，精确到日，格式：`## YYYY-MM-DD` + 变更列表。
 
+## 2026-12-18
+
+- G7615V2 改为纯净配置：仅保留标准 LuCI 中文管理界面，不安装 OpenClash、MaoFan 主题、ttyd、IPTV 管理、NPU 审计、在线升级等附加插件
+- G7615V2 构建跳过 MaoFan 外部源码拉取；F7005TV3 和 G7615 继续使用原有附加插件
+
 ## 2026-12-17
 
 - 移除 `luci-app-passwall2`：PassWall2 及其外部依赖源（openwrt-passwall2、openwrt-passwall-packages）整体下线
