@@ -2,7 +2,7 @@
 
 基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT) 的**纯配置编译仓库**：不持有上游源码副本，每次构建实时拉取上游，按机型矩阵并行编译，产物发布到本仓库 Releases。
 
-内置 **OpenClash** 代理与 **MaoFan（猫点饭）** 主题。
+按机型分别配置附加插件：**G7615V2 为纯净路由系统**，仅保留标准 LuCI 中文管理界面；F7005TV3 和 G7615 保留原有附加插件。
 
 ## 支持的机型
 
@@ -30,16 +30,21 @@
 ZWRT-AutoBuild/
 ├── .github/workflows/build-firmware.yml   # 唯一构建流程
 ├── targets.conf                           # 机型矩阵（唯一数据源）
-├── plugins.conf                           # 通用插件清单（版本化）
-├── plugins-<机型>.conf                    # 可选：机型专属插件（优先级更高）
+├── plugins.conf                           # 通用基础包（标准 LuCI）
+├── plugins-<机型>.conf                    # 各机型附加插件清单
 ├── packages.extra.conf                    # 外部包源 + ref（版本化）
 ├── CHANGELOG.md                           # 插件变更记录（写入每次 Release Notes）
 └── README.md
 ```
 
-## 内置插件（完整清单）
+## 附加插件（按机型）
 
-插件清单的唯一数据源是 [`plugins.conf`](plugins.conf) + [`packages.extra.conf`](packages.extra.conf)。当前内置如下：
+- **G7615V2（`zte_g7615v2`）**：不安装任何附加插件，仅保留标准 LuCI 中文管理界面。
+- **F7005TV3 / G7615**：保留 OpenClash、MaoFan 主题、ttyd、ZTE IPTV/NPU 审计及在线升级等原有附加包。
+
+## 附加插件明细
+
+插件清单按机型组合：[`plugins.conf`](plugins.conf) 提供标准 LuCI 中文管理界面，`plugins-<机型>.conf` 决定该机型的附加插件；[`packages.extra.conf`](packages.extra.conf) 仅为需要外部源码的机型提供源码。
 
 | 类别 | 插件 / 包 | 来源 | 说明 |
 |---|---|---|---|
@@ -67,7 +72,7 @@ ZWRT-AutoBuild/
 
 ## 如何修改
 
-**加/减插件**：编辑 [`plugins.conf`](plugins.conf)，一行一个包名（不含 `CONFIG_PACKAGE_` 前缀）：
+**加/减插件**：编辑对应的 `plugins-<机型>.conf`，一行一个包名（不含 `CONFIG_PACKAGE_` 前缀）：
 
 | 写法 | 含义 |
 |---|---|
